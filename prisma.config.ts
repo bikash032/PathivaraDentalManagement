@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { defineConfig, env } from "prisma/config";
+import { defineConfig } from "prisma/config";
 
 export default defineConfig({
   schema: "prisma/schema.prisma",
@@ -8,6 +8,8 @@ export default defineConfig({
     seed: "tsx --env-file=.env prisma/seed.ts",
   },
   datasource: {
-    url: env("DATABASE_URL"),
+    // Not env(): that throws when unset, and `prisma generate` (run on every
+    // build) does not need a database.
+    url: process.env.DATABASE_URL ?? "",
   },
 });
